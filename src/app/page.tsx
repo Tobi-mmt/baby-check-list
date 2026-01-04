@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { BirthDateInput } from "@/components/BirthDateInput";
-import { ChecklistList } from "@/components/ChecklistList";
+import { Timeline } from "@/components/Timeline";
 import checklistData from "@/data/checklist.json";
 import { ChecklistItem } from "@/types/checklist";
 
@@ -21,7 +21,7 @@ export default function Home() {
         
         <div className="space-y-8">
           <BirthDateInput onDateChange={setBirthDate} />
-          <ChecklistList 
+          <Timeline 
             items={checklistData as ChecklistItem[]} 
             birthDate={birthDate}
           />
