@@ -2,7 +2,7 @@
 
 import { ChecklistItem as ChecklistItemType } from "@/types/checklist";
 import { Card, Badge, Button } from "flowbite-react";
-import { ExternalLink, FileText, CheckCircle2 } from "lucide-react";
+import { ExternalLink, FileText, Check, CheckCircle2 } from "lucide-react";
 import { BundeslandCode, getLinkForBundesland, getLinkTextForBundesland } from "@/lib/bundeslaender";
 import { formatDistanceToNow } from "date-fns";
 import { de } from "date-fns/locale";
@@ -160,7 +160,7 @@ export function ChecklistItem({
 
           {/* Header mit Icon und Titel */}
           <div className="flex items-start gap-3 mb-3">
-            <div className={`text-3xl flex-shrink-0 ${isCompleted ? "opacity-50" : ""}`}>
+            <div className={`text-3xl shrink-0 ${isCompleted ? "opacity-50" : ""}`}>
               {categoryIcon}
             </div>
             <div className="flex-1">
@@ -186,7 +186,7 @@ export function ChecklistItem({
 
             {item.requiresDocument && (
               <div className="flex items-start gap-2 text-sm p-2 rounded-lg bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800">
-                <FileText className="size-4 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
+                <FileText className="size-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" />
                 <div>
                   <span className="font-medium text-purple-700 dark:text-purple-300">Benötigte Dokumente:</span>
                   <span className="text-purple-600 dark:text-purple-400 ml-1">{item.requiresDocument}</span>
@@ -210,7 +210,7 @@ export function ChecklistItem({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
+                    className="inline-flex items-center gap-2 bg-linears-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
                   >
                     <ExternalLink className="size-4" />
                     {linkText || "Zum Formular"}
@@ -223,7 +223,7 @@ export function ChecklistItem({
 
         {/* Checkbox */}
         {onToggleComplete && (
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
@@ -237,7 +237,7 @@ export function ChecklistItem({
                   : "bg-gray-200 border-gray-300 dark:bg-gray-700 dark:border-gray-600 peer-hover:border-gray-400"
               }`}>
                 {isCompleted && (
-                  <CheckCircle2 className="absolute inset-0 m-auto size-6 text-white" />
+                  <Check className="absolute inset-0 m-auto size-6 text-white" />
                 )}
               </div>
             </label>
