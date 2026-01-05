@@ -5,9 +5,11 @@ import { BirthDateInput } from "@/components/BirthDateInput";
 import { Timeline } from "@/components/Timeline";
 import checklistData from "@/data/checklist.json";
 import { ChecklistItem } from "@/types/checklist";
+import { BundeslandCode } from "@/lib/bundeslaender";
 
 export default function Home() {
   const [birthDate, setBirthDate] = useState<Date | null>(null);
+  const [bundesland, setBundesland] = useState<BundeslandCode | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
@@ -20,10 +22,14 @@ export default function Home() {
         </div>
         
         <div className="space-y-8">
-          <BirthDateInput onDateChange={setBirthDate} />
+          <BirthDateInput 
+            onDateChange={setBirthDate}
+            onBundeslandChange={setBundesland}
+          />
           <Timeline 
             items={checklistData as ChecklistItem[]} 
             birthDate={birthDate}
+            bundesland={bundesland}
           />
         </div>
       </main>

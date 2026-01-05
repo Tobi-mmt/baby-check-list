@@ -6,17 +6,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BundeslandCode, getLinkForBundesland, getLinkTextForBundesland } from "@/lib/bundeslaender";
 
 interface ChecklistItemProps {
   item: ChecklistItemType;
   birthDate: Date;
+  bundesland?: BundeslandCode | null;
   isCompleted?: boolean;
   onToggleComplete?: (id: string) => void;
 }
 
 export function ChecklistItem({ 
   item, 
-  birthDate, 
+  birthDate,
+  bundesland = null,
   isCompleted = false,
   onToggleComplete 
 }: ChecklistItemProps) {
@@ -147,26 +150,33 @@ export function ChecklistItem({
               <span className="font-medium">Zeitpunkt:</span> {item.daysAfterBirth} Tag{item.daysAfterBirth !== 1 ? "e" : ""} nach Geburt
             </div>
           )}
-          {item.link && (
-            <div className="pt-2">
-              <Button
-                variant="outline"
-                size="sm"
-                asChild
-                className="gap-2"
-              >
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+          {(() => {
+            const link = getLinkForBundesland(item.link, bundesland);
+            const linkText = getLinkTextForBundesland(item.linkText, bundesland);
+            
+            if (!link) return null;
+            
+            return (
+              <div className="pt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  asChild
+                  className="gap-2"
                 >
-                  <ExternalLink className="size-3" />
-                  {item.linkText || "Zum Formular"}
-                </a>
-              </Button>
-            </div>
-          )}
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <ExternalLink className="size-3" />
+                    {linkText || "Zum Formular"}
+                  </a>
+                </Button>
+              </div>
+            );
+          })()}
         </div>
       </CardContent>
     </Card>

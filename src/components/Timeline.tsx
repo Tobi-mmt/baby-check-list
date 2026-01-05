@@ -6,10 +6,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { generateICSFile, downloadICS } from "@/lib/calendar";
 import { Calendar, Baby } from "lucide-react";
+import { BundeslandCode } from "@/lib/bundeslaender";
 
 interface TimelineProps {
   items: ChecklistItemType[];
   birthDate: Date | null;
+  bundesland?: BundeslandCode | null;
 }
 
 interface TimelineEvent {
@@ -19,7 +21,7 @@ interface TimelineEvent {
   isBeforeBirth: boolean;
 }
 
-export function Timeline({ items, birthDate }: TimelineProps) {
+export function Timeline({ items, birthDate, bundesland = null }: TimelineProps) {
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
 
   const handleToggleComplete = (id: string) => {
@@ -211,6 +213,7 @@ export function Timeline({ items, birthDate }: TimelineProps) {
                   <ChecklistItem
                     item={element.event.item}
                     birthDate={birthDate}
+                    bundesland={bundesland}
                     isCompleted={completedItems.has(element.event.item.id)}
                     onToggleComplete={handleToggleComplete}
                   />

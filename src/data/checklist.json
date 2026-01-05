@@ -88,8 +88,16 @@
     "description": "Elterngeld online beantragen, gemeinsam (Geburtsurkunde + Bescheinigung A der Krankenkasse [Sollte automatisch kommen, wenn Mutterschaftsgeld Teil 2 beantragt wurde])",
     "weeksAfterBirth": 4,
     "requiresDocument": "Geburtsurkunde, Bescheinigung A der Krankenkasse, Arbeitgeberbescheinigung Elternzeit",
-    "link": "https://www.elterngeld-digital.de/",
-    "linkText": "Zum Elterngeld-Formular",
+    "link": {
+      "default": "https://www.elterngeld-digital.de/",
+      "BY": "https://www.elterngeld-digital.de/bayern",
+      "BE": "https://www.elterngeld-digital.de/berlin"
+    },
+    "linkText": {
+      "default": "Zum Elterngeld-Formular",
+      "BY": "Zum Bayern Elterngeld-Formular",
+      "BE": "Zum Berlin Elterngeld-Formular"
+    },
     "category": "In den ersten 2 Monaten",
     "priority": "high"
   },
@@ -146,5 +154,15 @@
     "weeksAfterBirth": 12,
     "category": "In den ersten 6 Monaten",
     "priority": "medium"
+  },
+  {
+    "id": "18",
+    "title": "Hebamme suchen",
+    "description": "Hebamme suchen für das Wochenbett",
+    "weeksBeforeBirth": 36,
+    "category": "Vor der Geburt",
+    "priority": "high",
+    "link": "https://www.ammely.de/",
+    "linkText": "Hebammen finden"
   }
 ]
