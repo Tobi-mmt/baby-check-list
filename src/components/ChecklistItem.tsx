@@ -210,7 +210,7 @@ export function ChecklistItem({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 bg-linears-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
+                    className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600"
                   >
                     <ExternalLink className="size-4" />
                     {linkText || "Zum Formular"}
@@ -236,9 +236,9 @@ export function ChecklistItem({
                   ? "bg-green-500 border-green-500 dark:bg-green-600 dark:border-green-600" 
                   : "bg-gray-200 border-gray-300 dark:bg-gray-700 dark:border-gray-600 peer-hover:border-gray-400"
               }`}>
-                {isCompleted && (
-                  <Check className="absolute inset-0 m-auto size-6 text-white" />
-                )}
+                
+                  <Check className={`absolute inset-0 m-auto size-6  ${isCompleted ? "text-white" : "text-gray-300"}`} />
+
               </div>
             </label>
           </div>
