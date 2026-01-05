@@ -1,17 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, Label, TextInput, Select } from "flowbite-react";
 import { BUNDESLAENDER, BundeslandCode } from "@/lib/bundeslaender";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 interface BirthDateInputProps {
   onDateChange: (date: Date | null) => void;
@@ -38,46 +29,45 @@ export function BirthDateInput({ onDateChange, onBundeslandChange }: BirthDateIn
     }
   };
 
-  const handleBundeslandChange = (value: string) => {
-    const code = value as BundeslandCode;
-    setBundesland(code);
-    onBundeslandChange(code);
+  const handleBundeslandChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const code = e.target.value as BundeslandCode;
+    setBundesland(code || null);
+    onBundeslandChange(code || null);
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Geburtsdatum und Bundesland eingeben</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="birthdate">Geburtsdatum des Babys</Label>
-            <Input
-              id="birthdate"
-              type="date"
-              value={dateValue}
-              onChange={handleDateChange}
-              className="w-full"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="bundesland">Bundesland</Label>
-            <Select value={bundesland || undefined} onValueChange={handleBundeslandChange}>
-              <SelectTrigger id="bundesland" className="w-full">
-                <SelectValue placeholder="Bundesland auswählen" />
-              </SelectTrigger>
-              <SelectContent>
-                {BUNDESLAENDER.map((bundesland) => (
-                  <SelectItem key={bundesland.code} value={bundesland.code}>
-                    {bundesland.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+    <Card className="w-full">
+      <h5 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+        Geburtsdatum und Bundesland eingeben
+      </h5>
+      <div className="space-y-4">
+        <div>
+          <Label htmlFor="birthdate">Geburtsdatum des Babys</Label>
+          <TextInput
+            id="birthdate"
+            type="date"
+            value={dateValue}
+            onChange={handleDateChange}
+            className="mt-1"
+          />
         </div>
-      </CardContent>
+        <div>
+          <Label htmlFor="bundesland">Bundesland</Label>
+          <Select
+            id="bundesland"
+            value={bundesland || ""}
+            onChange={handleBundeslandChange}
+            className="mt-1"
+          >
+            <option value="">Bundesland auswählen</option>
+            {BUNDESLAENDER.map((bundesland) => (
+              <option key={bundesland.code} value={bundesland.code}>
+                {bundesland.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+      </div>
     </Card>
   );
 }

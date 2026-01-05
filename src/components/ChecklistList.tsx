@@ -3,7 +3,7 @@
 import { ChecklistItem as ChecklistItemType } from "@/types/checklist";
 import { ChecklistItem } from "./ChecklistItem";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "flowbite-react";
 import { generateICSFile, downloadICS } from "@/lib/calendar";
 import { Calendar } from "lucide-react";
 
@@ -29,7 +29,7 @@ export function ChecklistList({ items, birthDate }: ChecklistListProps) {
 
   if (!birthDate) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
+      <div className="text-center py-12 text-gray-600 dark:text-gray-400">
         Bitte geben Sie zuerst das Geburtsdatum ein, um die Checkliste anzuzeigen.
       </div>
     );
@@ -80,13 +80,14 @@ export function ChecklistList({ items, birthDate }: ChecklistListProps) {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <h2 className="text-2xl font-bold">Checkliste</h2>
         <div className="flex items-center gap-4">
-          <div className="text-sm text-muted-foreground">
+          <div className="text-sm text-gray-600 dark:text-gray-400">
             {completedCount} von {totalCount} erledigt
           </div>
           <Button 
             onClick={handleExportCalendar}
-            variant="outline"
-            className="gap-2"
+            color="gray"
+            outline
+            className="inline-flex items-center gap-2"
           >
             <Calendar className="size-4" />
             In Kalender exportieren

@@ -3,7 +3,7 @@
 import { ChecklistItem as ChecklistItemType } from "@/types/checklist";
 import { ChecklistItem } from "./ChecklistItem";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, Timeline, TimelineItem, TimelinePoint, TimelineContent, TimelineTime, TimelineTitle, TimelineBody } from "flowbite-react";
 import { generateICSFile, downloadICS } from "@/lib/calendar";
 import { Calendar, Baby } from "lucide-react";
 import { BundeslandCode } from "@/lib/bundeslaender";
@@ -21,7 +21,7 @@ interface TimelineEvent {
   isBeforeBirth: boolean;
 }
 
-export function Timeline({ items, birthDate, bundesland = null }: TimelineProps) {
+export function TimelineComponent({ items, birthDate, bundesland = null }: TimelineProps) {
   const [completedItems, setCompletedItems] = useState<Set<string>>(new Set());
 
   const handleToggleComplete = (id: string) => {
@@ -38,7 +38,7 @@ export function Timeline({ items, birthDate, bundesland = null }: TimelineProps)
 
   if (!birthDate) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
+      <div className="text-center py-12 text-gray-600 dark:text-gray-400">
         Bitte geben Sie zuerst das Geburtsdatum ein, um die Timeline anzuzeigen.
       </div>
     );
@@ -146,13 +146,14 @@ export function Timeline({ items, birthDate, bundesland = null }: TimelineProps)
       <div className="flex items-center justify-between flex-wrap gap-4">
         <h2 className="text-2xl font-bold">Timeline</h2>
         <div className="flex items-center gap-4">
-          <div className="text-sm text-muted-foreground">
+          <div className="text-sm text-gray-600 dark:text-gray-400">
             {completedCount} von {totalCount} erledigt
           </div>
           <Button 
             onClick={handleExportCalendar}
-            variant="outline"
-            className="gap-2"
+            color="gray"
+            outline
+            className="inline-flex items-center gap-2"
           >
             <Calendar className="size-4" />
             In Kalender exportieren
@@ -160,72 +161,89 @@ export function Timeline({ items, birthDate, bundesland = null }: TimelineProps)
         </div>
       </div>
 
-      <div className="relative">
-        {/* Vertikale Linie */}
-        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-border" />
+      <Timeline>
+        {timelineElements.map((element, index) => {
+          if (element.type === "separator" && element.monthLabel) {
+            return (
+              <TimelineItem key={`separator-${index}`}>
+                <TimelinePoint icon={() => (
+                  <div className="flex items-center justify-center w-3 h-3 rounded-full bg-blue-600 dark:bg-blue-500 border-2 border-white dark:border-gray-800" />
+                )} />
+                <TimelineContent>
+                  <TimelineTitle className="text-sm font-semibold text-gray-900 dark:text-white">
+                    {element.monthLabel}
+                  </TimelineTitle>
+                </TimelineContent>
+              </TimelineItem>
+            );
+          }
 
-        <div className="space-y-8">
-          {timelineElements.map((element, index) => {
-            if (element.type === "separator" && element.monthLabel) {
-              return (
-                <div key={`separator-${index}`} className="relative">
-                  <div className="absolute left-8 top-1/2 -translate-y-1/2 w-16 h-0.5 bg-border" />
-                  <div className="absolute left-7 top-1/2 -translate-y-1/2 size-3 rounded-full bg-primary border-2 border-background z-10" />
-                  <div className="ml-24">
-                    <div className="inline-block px-4 py-2 bg-muted rounded-lg border">
-                      <span className="text-sm font-semibold text-foreground">
-                        {element.monthLabel}
-                      </span>
-                    </div>
+          if (element.type === "birth") {
+            return (
+              <TimelineItem key={`birth-${index}`}>
+                <TimelinePoint icon={() => (
+                  <div className="flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 dark:bg-blue-500 border-2 border-white dark:border-gray-800 shadow-lg">
+                    <Baby className="size-3.5 text-white" />
                   </div>
-                </div>
-              );
-            }
+                )} />
+                <TimelineContent>
+                  <TimelineTime className="text-blue-600 dark:text-blue-400 font-semibold">
+                    🎉 Geburt - {formatDate(birthDate)}
+                  </TimelineTime>
+                  <TimelineTitle className="text-blue-600 dark:text-blue-400">
+                    Geburt
+                  </TimelineTitle>
+                </TimelineContent>
+              </TimelineItem>
+            );
+          }
 
-            if (element.type === "birth") {
-              return (
-                <div key={`birth-${index}`} className="relative">
-                  <div className="absolute left-8 top-1/2 -translate-y-1/2 w-16 h-0.5 bg-border" />
-                  <div className="absolute left-7 top-1/2 -translate-y-1/2 size-3 rounded-full bg-primary border-2 border-background z-10 flex items-center justify-center shadow-lg">
-                    <Baby className="size-3.5 text-primary-foreground" />
+          if (element.type === "event" && element.event) {
+            const event = element.event;
+            const dueDate = event.date;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const isOverdue = dueDate < today && !completedItems.has(event.item.id);
+            const isUpcoming = dueDate >= today;
+
+            const getDaysUntil = () => {
+              const diffTime = dueDate.getTime() - today.getTime();
+              return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            };
+
+            const daysUntil = getDaysUntil();
+
+            return (
+              <TimelineItem key={event.item.id}>
+                <TimelinePoint 
+                  icon={() => (
+                    <div className={`flex items-center justify-center w-3 h-3 rounded-full ${
+                      isOverdue 
+                        ? "bg-red-500 dark:bg-red-600" 
+                        : isUpcoming && daysUntil <= 7
+                        ? "bg-yellow-500 dark:bg-yellow-600"
+                        : "bg-gray-400 dark:bg-gray-500"
+                    } border-2 border-white dark:border-gray-800`} />
+                  )}
+                />
+                <TimelineContent>
+                  <div className="mb-2">
+                    <ChecklistItem
+                      item={event.item}
+                      birthDate={birthDate}
+                      bundesland={bundesland}
+                      isCompleted={completedItems.has(event.item.id)}
+                      onToggleComplete={handleToggleComplete}
+                    />
                   </div>
-                  <div className="ml-24">
-                    <div className="inline-block px-4 py-2 bg-primary text-primary-foreground rounded-lg shadow-sm">
-                      <span className="text-sm font-semibold">
-                        🎉 Geburt
-                      </span>
-                      <span className="ml-2 text-xs opacity-90">
-                        {formatDate(birthDate)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
+                </TimelineContent>
+              </TimelineItem>
+            );
+          }
 
-            if (element.type === "event" && element.event) {
-              return (
-                <div key={element.event.item.id} className="relative ml-24">
-                  {/* Verbindungslinie zum Zeitstrahl */}
-                  <div className="absolute -left-16 top-6 w-16 h-0.5 bg-border" />
-                  <div className="absolute -left-17 top-5 size-3 rounded-full bg-muted-foreground border-2 border-background" />
-                  
-                  <ChecklistItem
-                    item={element.event.item}
-                    birthDate={birthDate}
-                    bundesland={bundesland}
-                    isCompleted={completedItems.has(element.event.item.id)}
-                    onToggleComplete={handleToggleComplete}
-                  />
-                </div>
-              );
-            }
-
-            return null;
-          })}
-        </div>
-      </div>
+          return null;
+        })}
+      </Timeline>
     </div>
   );
 }
-
